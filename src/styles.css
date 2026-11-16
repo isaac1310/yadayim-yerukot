@@ -242,12 +242,12 @@ blockquote { max-width: 880px; font-weight: 700; font-size: clamp(30px, 4.4vw, 5
 @media (max-width: 1179px) { .footer-inner { padding-bottom: 104px; } }
 
 /* Floating WhatsApp */
-.wa-float { position: fixed; inset-inline-end: 24px; bottom: 24px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: var(--whatsapp); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .15); transition: transform .2s, opacity .3s; }
+.wa-float { position: fixed; left: 24px; bottom: 24px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: var(--whatsapp); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .15); transition: transform .2s, opacity .3s; }
 .wa-float:hover { transform: scale(1.06); color: #fff; }
 .wa-float.is-hidden { opacity: 0; pointer-events: none; }
-.wa-tip { position: absolute; inset-inline-end: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--charcoal); color: var(--cream); font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 10px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .4); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.wa-tip { position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--charcoal); color: var(--cream); font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 10px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .4); pointer-events: none; opacity: 0; transition: opacity .2s; }
 @media (hover: hover) and (min-width: 1024px) { .wa-float:hover .wa-tip, .wa-float:focus-visible .wa-tip { opacity: 1; } }
-@media (max-width: 1023px) { .wa-float { width: 52px; height: 52px; inset-inline-end: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); } .wa-tip { display: none; } }
+@media (max-width: 1023px) { .wa-float { width: 52px; height: 52px; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); } .wa-tip { display: none; } }
 .wa-float.pulse { animation: wa-pulse 1.4s ease-out 1.2s 1; }
 @keyframes wa-pulse {
   0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, .55), 0 8px 24px -6px rgba(0, 0, 0, .35); }
