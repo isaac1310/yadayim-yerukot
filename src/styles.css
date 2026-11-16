@@ -125,10 +125,6 @@ h1 { font-weight: 800; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; c
 }
 
 /* Clients */
-.clients { border-bottom: 1px solid rgba(30, 77, 43, .1); }
-.clients-row { padding-block: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 48px; }
-.clients-label { font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.clients-names { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-weight: 700; font-size: clamp(19px, 2vw, 24px); color: var(--forest); letter-spacing: -.01em; }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
 /* Intro + benefits */
@@ -280,10 +276,7 @@ blockquote { max-width: 880px; font-weight: 700; font-size: clamp(30px, 4.4vw, 5
   .eyebrow { letter-spacing: .14em; font-size: 12px; }
   .hero-body { padding-bottom: 40px; }
   /* Client names on one line, spread edge to edge */
-  .clients-row { padding-block: 24px; flex-direction: column; align-items: stretch; gap: 12px; }
-  .clients-names { flex-wrap: nowrap; justify-content: space-between; gap: 8px; white-space: nowrap; font-size: clamp(14px, 4.4vw, 19px); }
   /* English names are too long for one line */
-  [lang="en"] .clients-names { flex-wrap: wrap; justify-content: flex-start; gap: 6px 14px; }
   .intro { gap: 36px; }
   .benefits { gap: 24px 20px; }
   .service { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; row-gap: 6px; padding: 20px 20px 22px; }

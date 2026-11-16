@@ -14,17 +14,13 @@
   "navContact": "Contact",
   "cta": "Get a quote",
   "ctaShort": "Quote",
-  "heroAlt": "Tall living wall in an atrium, Apple Herzliya",
+  "heroAlt": "Tall living wall at an office building entrance",
   "heroTitle": "Green walls for successful businesses",
   "heroSub": "Design | Installation | Ongoing maintenance of plants in offices and buildings",
   "waBtn": "Message on WhatsApp",
   "waLabel": "WhatsApp",
   "waTip": "Chat with us on WhatsApp",
   "waText": "Hi, I found you through the website and I'd like a quote",
-  "clientsTitle": "Among our clients",
-  "client1": "Apple",
-  "client2": "Check Point",
-  "client3": "Caesarea Development Corporation",
   "introTitle": "Lasting green freshness in your office",
   "introBody": "Green walls and plants make a stunning first impression, but only when they look their best. We specialize in professional, ongoing, all-round maintenance of plants and green walls in offices and business spaces. You enjoy the beauty and calm; we take care of everything else.",
   "benefits": [
@@ -68,7 +64,6 @@
   "projectsTitle": "Our projects",
   "photos": "photos",
   "showMore": "Show more projects",
-  "heroCaption": "Apple Herzliya",
   "optional": "(optional)",
   "nextStep": "After you send the form, we’ll call you to understand what you need and arrange the next step.",
   "filterAria": "Filter projects",
@@ -80,15 +75,13 @@
     "outdoor": "Restaurants & outdoor"
   },
   "caps": {
-    "checkpoint": "Green facade & walls, Check Point",
-    "herzliya": "Atrium green wall, Apple Herzliya",
-    "haifa": "Dining-room green wall, Apple Haifa",
-    "cpFacade": "Green facade, Check Point",
-    "cpRoof": "Rooftop green wall, Check Point",
-    "cpEntrance": "Entrance green wall, Check Point",
-    "caesarea": "Outdoor green wall, Caesarea Development Corporation",
+    "facade": "Green facade and walls, office building",
+    "outdoor": "Outdoor green wall",
     "office": "Office plants",
-    "restaurant": "Restaurant & outdoor plants"
+    "restaurant": "Restaurant & outdoor plants",
+    "wall": "Green wall",
+    "lobby": "Lobby green wall",
+    "garden": "Rooftop garden and planters"
   },
   "processTitle": "How it works",
   "steps": [
@@ -125,7 +118,7 @@
       "No. We monitor the irrigation systems and take care of everything else."
     ]
   ],
-  "contactTitle": "Let’s grow this together",
+  "contactTitle": "Let's talk about your maintenance",
   "fName": "Full name",
   "fCompany": "Company",
   "fPhone": "Phone",

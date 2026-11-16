@@ -8,20 +8,59 @@ const PHONE_TEL = '+972533345032';
 const EMAIL = 'ghands.sam@gmail.com';
 const WA = 'https://wa.me/972533345032';
 
-// Gallery order: Apple Herzliya sits 6th so it doesn't repeat right under the hero.
 const PROJECTS = [
-  { key: 'checkpoint', cat: 'walls', files: ['checkpoint-facade-full', 'checkpoint-facade-closeup', 'checkpoint-rooftop-wall', 'checkpoint-entrance-wall'] },
+  { key: 'lobby', cat: 'walls', files: ['lobby-n03'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n10'] },
+  { key: 'facade', cat: 'walls', files: ['facade-closeup', 'rooftop-wall', 'entrance-wall'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n13'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n24'] },
+  { key: 'lobby', cat: 'walls', files: ['lobby-n01'] },
   { key: 'office', cat: 'offices', files: ['office-01'] },
-  { key: 'haifa', cat: 'walls', files: ['apple-haifa-lobby-wall'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n03'] },
+  { key: 'garden', cat: 'outdoor', files: ['garden-n01'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n21'] },
+  { key: 'lobby', cat: 'walls', files: ['lobby-n04'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n17'] },
   { key: 'restaurant', cat: 'outdoor', files: ['restaurant-01'] },
-  { key: 'caesarea', cat: 'walls', files: ['caesarea-outdoor-wall'] },
-  { key: 'herzliya', cat: 'walls', files: ['apple-herzliya-atrium-wall'] },
+  { key: 'outdoor', cat: 'walls', files: ['outdoor-wall'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n12'] },
+  { key: 'lobby', cat: 'walls', files: ['lobby-n06'] },
+  { key: 'office', cat: 'offices', files: ['office-n02'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n05'] },
+  { key: 'garden', cat: 'outdoor', files: ['garden-n02'] },
   { key: 'office', cat: 'offices', files: ['office-02'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n18'] },
   { key: 'restaurant', cat: 'outdoor', files: ['restaurant-02'] },
+  { key: 'garden', cat: 'outdoor', files: ['garden-n03'] },
+  { key: 'garden', cat: 'outdoor', files: ['garden-n04'] },
+  { key: 'lobby', cat: 'walls', files: ['lobby-n02'] },
+  { key: 'lobby', cat: 'walls', files: ['lobby-n05'] },
   { key: 'office', cat: 'offices', files: ['office-03'] },
   { key: 'office', cat: 'offices', files: ['office-04'] },
-  { key: 'restaurant', cat: 'outdoor', files: ['restaurant-03'] },
   { key: 'office', cat: 'offices', files: ['office-05'] },
+  { key: 'office', cat: 'offices', files: ['office-n01'] },
+  { key: 'office', cat: 'offices', files: ['office-n03'] },
+  { key: 'restaurant', cat: 'outdoor', files: ['restaurant-03'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n01'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n02'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n04'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n06'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n07'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n08'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n09'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n11'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n14'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n15'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n16'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n19'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n20'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n22'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n23'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n25'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n26'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n27'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n28'] },
+  { key: 'wall', cat: 'walls', files: ['wall-n29'] },
 ];
 export const PAGE_SIZE = 6;
 
@@ -123,7 +162,7 @@ ${siteUrl ? `<meta property="og:url" content="${abs(self)}">\n` : ''}<meta name=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset('apple-herzliya-atrium-wall')}" imagesizes="(min-width: 900px) 64vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset('entrance-wall')}" imagesizes="(min-width: 900px) 64vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
@@ -157,7 +196,7 @@ ${siteUrl ? `<meta property="og:url" content="${abs(self)}">\n` : ''}<meta name=
 <main id="main">
 <section id="top" class="hero">
   <div class="hero-media">
-    ${picture('apple-herzliya-atrium-wall', t.heroAlt, { sizes: '(min-width: 900px) 64vw, 100vw', eager: true })}
+    ${picture('entrance-wall', t.heroAlt, { sizes: '(min-width: 900px) 64vw, 100vw', eager: true })}
     <div class="hero-fade"></div>
   </div>
   <div class="container hero-body">
@@ -169,15 +208,6 @@ ${siteUrl ? `<meta property="og:url" content="${abs(self)}">\n` : ''}<meta name=
         <a class="btn-primary" href="#contact">${esc(t.cta)}</a>
         <a class="wa-link" href="${WA}" target="_blank" rel="noopener">${waIcon(20)}${esc(t.waBtn)}</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="clients" aria-label="${esc(t.clientsTitle)}">
-  <div class="container clients-row">
-    <span class="clients-label">${esc(t.clientsTitle)}</span>
-    <div class="clients-names">
-      <span>${esc(t.client1)}</span><span class="dot" aria-hidden="true"></span><span>${esc(t.client2)}</span><span class="dot" aria-hidden="true"></span><span>${esc(t.client3)}</span>
     </div>
   </div>
 </section>
@@ -238,7 +268,7 @@ ${siteUrl ? `<meta property="og:url" content="${abs(self)}">\n` : ''}<meta name=
 </section>
 
 <section class="quote-band">
-  ${picture('checkpoint-rooftop-wall', '', { sizes: '100vw', cls: 'quote-bg' })}
+  ${picture('rooftop-wall', '', { sizes: '100vw', cls: 'quote-bg' })}
   <div class="quote-overlay"></div>
   <figure class="container quote-body" data-reveal>
     <span class="rule"></span>
@@ -282,7 +312,7 @@ ${siteUrl ? `<meta property="og:url" content="${abs(self)}">\n` : ''}<meta name=
         <label class="field"><span>${esc(t.fEmail)} <span class="opt">${esc(t.optional)}</span></span><input name="email" type="email" autocomplete="email" dir="auto"></label>
         <label class="field full">${esc(t.fService)}
           <select name="service">
-            ${t.serviceOptions.map((label, i) => `<option value="${SERVICE_VALUES[i]}">${esc(label)}</option>`).join('\n            ')}
+            ${t.serviceOptions.map((label, i) => `<option value="${SERVICE_VALUES[i]}"${SERVICE_VALUES[i] === 'maintenance' ? ' selected' : ''}>${esc(label)}</option>`).join('\n            ')}
           </select>
         </label>
         <label class="field full"><span>${esc(t.fMessage)} <span class="opt">${esc(t.optional)}</span></span><textarea name="message" rows="4"></textarea></label>

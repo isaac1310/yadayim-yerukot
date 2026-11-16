@@ -38,7 +38,7 @@ await sharp(fav, { density: 400 }).resize(32, 32).png().toFile(path.join(root, '
 const icon = await sharp(await readFile(path.join(brandDir, 'icon-dark.svg')), { density: 300 }).resize(150, 150).png().toBuffer();
 const tile = await sharp({ create: { width: 190, height: 190, channels: 4, background: '#1E4D2B' } })
   .composite([{ input: icon, gravity: 'center' }]).png().toBuffer();
-await sharp(path.join(srcDir, 'apple-herzliya-atrium-wall.jpg'))
+await sharp(path.join(srcDir, 'entrance-wall.jpg'))
   .resize(1200, 630, { fit: 'cover', position: 'top' })
   .composite([{ input: tile, top: 40, left: 970 }])
   .jpeg({ quality: 82, mozjpeg: true })

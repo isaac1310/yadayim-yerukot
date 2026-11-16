@@ -1,5 +1,5 @@
 {
-  "apple-haifa-lobby-wall": {
+  "entrance-wall": {
     "width": 1289,
     "height": 967,
     "widths": [
@@ -8,7 +8,7 @@
       1289
     ]
   },
-  "apple-herzliya-atrium-wall": {
+  "facade-closeup": {
     "width": 725,
     "height": 967,
     "widths": [
@@ -16,47 +16,94 @@
       725
     ]
   },
-  "caesarea-outdoor-wall": {
-    "width": 1289,
-    "height": 967,
+  "garden-n01": {
+    "width": 2400,
+    "height": 894,
     "widths": [
       480,
       960,
-      1289
+      1600
     ]
   },
-  "checkpoint-entrance-wall": {
-    "width": 1289,
-    "height": 967,
+  "garden-n02": {
+    "width": 2400,
+    "height": 1800,
     "widths": [
       480,
       960,
-      1289
+      1600
     ]
   },
-  "checkpoint-facade-closeup": {
-    "width": 725,
-    "height": 967,
-    "widths": [
-      480,
-      725
-    ]
-  },
-  "checkpoint-facade-full": {
-    "width": 725,
-    "height": 967,
-    "widths": [
-      480,
-      725
-    ]
-  },
-  "checkpoint-rooftop-wall": {
-    "width": 1289,
-    "height": 967,
+  "garden-n03": {
+    "width": 2400,
+    "height": 1800,
     "widths": [
       480,
       960,
-      1289
+      1600
+    ]
+  },
+  "garden-n04": {
+    "width": 1800,
+    "height": 2400,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "lobby-n01": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "lobby-n02": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "lobby-n03": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "lobby-n04": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "lobby-n05": {
+    "width": 1500,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1500
+    ]
+  },
+  "lobby-n06": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
     ]
   },
   "office-01": {
@@ -100,6 +147,41 @@
       543
     ]
   },
+  "office-n01": {
+    "width": 900,
+    "height": 1600,
+    "widths": [
+      480,
+      900
+    ]
+  },
+  "office-n02": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "office-n03": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "outdoor-wall": {
+    "width": 1289,
+    "height": 967,
+    "widths": [
+      480,
+      960,
+      1289
+    ]
+  },
   "restaurant-01": {
     "width": 725,
     "height": 967,
@@ -122,6 +204,274 @@
     "widths": [
       480,
       725
+    ]
+  },
+  "rooftop-wall": {
+    "width": 1289,
+    "height": 967,
+    "widths": [
+      480,
+      960,
+      1289
+    ]
+  },
+  "wall-n01": {
+    "width": 1800,
+    "height": 2400,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n02": {
+    "width": 1800,
+    "height": 2400,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n03": {
+    "width": 2400,
+    "height": 1800,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n04": {
+    "width": 1800,
+    "height": 2400,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n05": {
+    "width": 1800,
+    "height": 2400,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n06": {
+    "width": 2400,
+    "height": 1800,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n07": {
+    "width": 2400,
+    "height": 1800,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n08": {
+    "width": 2400,
+    "height": 1800,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n09": {
+    "width": 2400,
+    "height": 1807,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n10": {
+    "width": 2016,
+    "height": 1512,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n11": {
+    "width": 2016,
+    "height": 1512,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n12": {
+    "width": 2016,
+    "height": 1512,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n13": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "wall-n14": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n15": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n16": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "wall-n17": {
+    "width": 902,
+    "height": 1599,
+    "widths": [
+      480,
+      902
+    ]
+  },
+  "wall-n18": {
+    "width": 1600,
+    "height": 902,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n19": {
+    "width": 1079,
+    "height": 1440,
+    "widths": [
+      480,
+      960,
+      1079
+    ]
+  },
+  "wall-n20": {
+    "width": 2048,
+    "height": 2048,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n21": {
+    "width": 2048,
+    "height": 2048,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n22": {
+    "width": 945,
+    "height": 2048,
+    "widths": [
+      480,
+      945
+    ]
+  },
+  "wall-n23": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n24": {
+    "width": 1800,
+    "height": 2400,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n25": {
+    "width": 1500,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1500
+    ]
+  },
+  "wall-n26": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n27": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "wall-n28": {
+    "width": 2400,
+    "height": 1800,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "wall-n29": {
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1200
     ]
   }
 }
