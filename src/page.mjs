@@ -10,57 +10,57 @@ const WA = 'https://wa.me/972533345032';
 
 const PROJECTS = [
   { key: 'lobby', cat: 'walls', files: ['lobby-n03'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n10'] },
+  { key: 'rooftop', cat: 'walls', files: ['wall-n10'] },
   { key: 'facade', cat: 'walls', files: ['facade-closeup', 'rooftop-wall', 'entrance-wall'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n13'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n24'] },
+  { key: 'art', cat: 'walls', files: ['wall-n13'] },
+  { key: 'indoor', cat: 'walls', files: ['wall-n24'] },
   { key: 'lobby', cat: 'walls', files: ['lobby-n01'] },
   { key: 'office', cat: 'offices', files: ['office-01'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n03'] },
+  { key: 'outdoor', cat: 'walls', files: ['wall-n03'] },
   { key: 'garden', cat: 'outdoor', files: ['garden-n01'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n21'] },
+  { key: 'facadeGreen', cat: 'walls', files: ['wall-n21'] },
   { key: 'lobby', cat: 'walls', files: ['lobby-n04'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n17'] },
+  { key: 'wallDetail', cat: 'walls', files: ['wall-n17'] },
   { key: 'restaurant', cat: 'outdoor', files: ['restaurant-01'] },
   { key: 'outdoor', cat: 'walls', files: ['outdoor-wall'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n12'] },
+  { key: 'rooftop', cat: 'walls', files: ['wall-n12'] },
   { key: 'lobby', cat: 'walls', files: ['lobby-n06'] },
   { key: 'office', cat: 'offices', files: ['office-n02'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n05'] },
+  { key: 'facadeGreen', cat: 'walls', files: ['wall-n05'] },
   { key: 'garden', cat: 'outdoor', files: ['garden-n02'] },
   { key: 'office', cat: 'offices', files: ['office-02'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n18'] },
+  { key: 'wallDetail', cat: 'walls', files: ['wall-n18'] },
   { key: 'restaurant', cat: 'outdoor', files: ['restaurant-02'] },
   { key: 'garden', cat: 'outdoor', files: ['garden-n03'] },
   { key: 'garden', cat: 'outdoor', files: ['garden-n04'] },
   { key: 'lobby', cat: 'walls', files: ['lobby-n02'] },
-  { key: 'lobby', cat: 'walls', files: ['lobby-n05'] },
+  { key: 'officeWall', cat: 'walls', files: ['lobby-n05'] },
   { key: 'office', cat: 'offices', files: ['office-03'] },
   { key: 'office', cat: 'offices', files: ['office-04'] },
   { key: 'office', cat: 'offices', files: ['office-05'] },
   { key: 'office', cat: 'offices', files: ['office-n01'] },
   { key: 'office', cat: 'offices', files: ['office-n03'] },
   { key: 'restaurant', cat: 'outdoor', files: ['restaurant-03'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n01'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n02'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n04'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n06'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n07'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n08'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n09'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n11'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n14'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n15'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n16'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n19'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n20'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n22'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n23'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n25'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n26'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n27'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n28'] },
-  { key: 'wall', cat: 'walls', files: ['wall-n29'] },
+  { key: 'wallDetail', cat: 'walls', files: ['wall-n01'] },
+  { key: 'wallDetail', cat: 'walls', files: ['wall-n02'] },
+  { key: 'terrace', cat: 'walls', files: ['wall-n04'] },
+  { key: 'outdoor', cat: 'walls', files: ['wall-n06'] },
+  { key: 'outdoor', cat: 'walls', files: ['wall-n07'] },
+  { key: 'outdoor', cat: 'walls', files: ['wall-n08'] },
+  { key: 'officeWall', cat: 'walls', files: ['wall-n09'] },
+  { key: 'rooftop', cat: 'walls', files: ['wall-n11'] },
+  { key: 'art', cat: 'walls', files: ['wall-n14'] },
+  { key: 'art', cat: 'walls', files: ['wall-n15'] },
+  { key: 'art', cat: 'walls', files: ['wall-n16'] },
+  { key: 'terrace', cat: 'walls', files: ['wall-n19'] },
+  { key: 'facadeGreen', cat: 'walls', files: ['wall-n20'] },
+  { key: 'terrace', cat: 'walls', files: ['wall-n22'] },
+  { key: 'terrace', cat: 'walls', files: ['wall-n23'] },
+  { key: 'terrace', cat: 'walls', files: ['wall-n25'] },
+  { key: 'outdoor', cat: 'walls', files: ['wall-n26'] },
+  { key: 'terrace', cat: 'walls', files: ['wall-n27'] },
+  { key: 'terrace', cat: 'walls', files: ['wall-n28'] },
+  { key: 'wallDetail', cat: 'walls', files: ['wall-n29'] },
 ];
 export const PAGE_SIZE = 6;
 
@@ -306,10 +306,10 @@ ${siteUrl ? `<meta property="og:url" content="${abs(self)}">\n` : ''}<meta name=
         <input type="hidden" name="form-name" value="quote">
         <input type="hidden" name="lang" value="${lang}">
         <p class="hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <label class="field">${esc(t.fName)}<input name="name" required autocomplete="name"></label>
+        <label class="field">${esc(t.fName)}<input name="name" required autocomplete="name" data-err="${esc(t.errName)}"></label>
         <label class="field"><span>${esc(t.fCompany)} <span class="opt">${esc(t.optional)}</span></span><input name="company" autocomplete="organization"></label>
-        <label class="field">${esc(t.fPhone)}<input name="phone" type="tel" required autocomplete="tel" dir="auto" inputmode="tel" pattern="^\\+?[0-9][0-9\\s\\-]{7,14}$" title="${esc(t.phoneHint)}"></label>
-        <label class="field"><span>${esc(t.fEmail)} <span class="opt">${esc(t.optional)}</span></span><input name="email" type="email" autocomplete="email" dir="auto"></label>
+        <label class="field">${esc(t.fPhone)}<input name="phone" type="tel" required autocomplete="tel" dir="auto" inputmode="tel" pattern="^\\+?[0-9][0-9\\s\\-]{7,14}$" title="${esc(t.phoneHint)}" data-err="${esc(t.errPhone)}"></label>
+        <label class="field"><span>${esc(t.fEmail)} <span class="opt">${esc(t.optional)}</span></span><input name="email" type="email" autocomplete="email" dir="auto" data-err="${esc(t.errEmail)}"></label>
         <label class="field full">${esc(t.fService)}
           <select name="service">
             ${t.serviceOptions.map((label, i) => `<option value="${SERVICE_VALUES[i]}"${SERVICE_VALUES[i] === 'maintenance' ? ' selected' : ''}>${esc(label)}</option>`).join('\n            ')}

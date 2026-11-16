@@ -63,7 +63,7 @@
   ],
   "projectsTitle": "Our projects",
   "photos": "photos",
-  "showMore": "Show more projects",
+  "showMore": "Show more photos",
   "optional": "(optional)",
   "nextStep": "After you send the form, we’ll call you to understand what you need and arrange the next step.",
   "filterAria": "Filter projects",
@@ -79,9 +79,15 @@
     "outdoor": "Outdoor green wall",
     "office": "Office plants",
     "restaurant": "Restaurant & outdoor plants",
-    "wall": "Green wall",
     "lobby": "Lobby green wall",
-    "garden": "Rooftop garden and planters"
+    "garden": "Rooftop garden and planters",
+    "wallDetail": "Green wall, close-up",
+    "facadeGreen": "Green facade",
+    "terrace": "Terrace green wall",
+    "rooftop": "Rooftop green wall",
+    "art": "Artistic green wall",
+    "officeWall": "Office green wall",
+    "indoor": "Indoor green wall"
   },
   "processTitle": "How it works",
   "steps": [
@@ -133,7 +139,7 @@
     "Other"
   ],
   "thanks": "Thank you",
-  "sentBody": "We’ve received your request and will get back to you shortly with a quote.",
+  "sentBody": "We’ve received your request and will call you back soon to understand what you need and arrange the next step.",
   "sentAgain": "Send another request",
   "tagline": "More green for your business",
   "footerLine": "People · Environment · Business · A greener future",
@@ -148,5 +154,8 @@
   "phoneHint": "Israeli phone number, e.g. 050-1234567",
   "skip": "Skip to content",
   "swipeHint": "swipe for more",
-  "projectsCount": "projects"
+  "projectsCount": "photos",
+  "errName": "Please enter your full name",
+  "errPhone": "Please enter a valid phone number, e.g. 050-1234567",
+  "errEmail": "That email address doesn’t look right"
 }

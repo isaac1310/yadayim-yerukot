@@ -24,7 +24,8 @@
   const matches = (cat) => filter === 'all' || cat === filter;
   function renderGallery() {
     const visible = tiles.filter((t) => matches(t.dataset.cat));
-    const all = showAll || phone.matches;
+    // A filter with only one or two extra photos shows them all instead of a "show more" button
+    const all = showAll || phone.matches || visible.length <= pageSize + 2;
     tiles.forEach((t) => { t.hidden = true; });
     visible.forEach((t, i) => { t.hidden = !all && i >= pageSize; });
     const extra = visible.length - pageSize;
@@ -126,6 +127,10 @@
   const submitBtn = $('.submit', form);
   const submitLabel = submitBtn.textContent;
   const thanks = $('.thanks', success);
+  // Validation messages in the page's language rather than the browser's
+  const fields = $$('[data-err]', form);
+  const setMessages = () => fields.forEach((el) => { el.setCustomValidity(''); if (!el.checkValidity()) el.setCustomValidity(el.dataset.err); });
+  fields.forEach((el) => el.addEventListener('input', () => { el.classList.remove('invalid'); el.setCustomValidity(''); }));
   function showSuccess(name) {
     const first = (name || '').trim().split(/\s+/)[0];
     thanks.textContent = `${thanks.dataset.thanks}${first ? `, ${first}` : ''}!`;
@@ -136,6 +141,7 @@
     e.preventDefault();
     errorBox.hidden = true;
     $$('.invalid', form).forEach((el) => el.classList.remove('invalid'));
+    setMessages();
     if (!form.checkValidity()) {
       const bad = $$('input, select, textarea', form).filter((el) => !el.checkValidity());
       bad.forEach((el) => el.classList.add('invalid'));

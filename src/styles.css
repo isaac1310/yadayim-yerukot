@@ -107,9 +107,10 @@ h2.on-dark { color: var(--cream); }
 .hero-media { position: relative; width: 100%; height: clamp(360px, 95vw, 520px); }
 .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
 .hero-fade { position: absolute; inset: 0 0 -2px 0; background: linear-gradient(to top, var(--cream) 0%, rgba(247, 244, 236, .6) 22%, rgba(247, 244, 236, 0) 50%); }
-.hero-body { position: relative; margin-top: -72px; padding-bottom: 56px; display: flex; align-items: center; }
+/* Phones: text starts below the photo so the eyebrow sits on plain cream */
+.hero-body { position: relative; margin-top: 12px; padding-bottom: 56px; display: flex; align-items: center; }
 .hero-text { max-width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--forest); background: rgba(247, 244, 236, .92); padding: 7px 14px; border-radius: 999px; box-shadow: 0 2px 10px -4px rgba(0, 0, 0, .18); }
+.eyebrow { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-text); }
 .eyebrow-rule { width: 32px; height: 2px; background: var(--gold); }
 h1 { font-weight: 800; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; color: var(--forest); letter-spacing: -.02em; text-wrap: balance; }
 .hero-sub { max-width: 520px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.65; color: var(--body); text-wrap: pretty; }
@@ -124,7 +125,6 @@ h1 { font-weight: 800; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; c
   .hero-body { margin-top: 0; padding-block: clamp(64px, 10vh, 120px); min-height: clamp(620px, 86vh, 880px); }
 }
 
-/* Clients */
 .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
 /* Intro + benefits */
@@ -201,7 +201,7 @@ blockquote { max-width: 880px; font-weight: 700; font-size: clamp(30px, 4.4vw, 5
 /* Contact */
 .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(40px, 6vw, 88px); align-items: start; }
 .contact-rows { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
-.contact-rows a { display: flex; align-items: center; gap: 14px; padding: 10px 0; color: var(--cream); font-size: 19px; font-weight: 500; }
+.contact-rows a { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 4px 0; color: var(--cream); font-size: 19px; font-weight: 500; }
 .contact-rows a:hover { color: var(--gold); }
 .ring { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(247, 244, 236, .3); display: flex; align-items: center; justify-content: center; }
 .form-card { background: var(--cream); color: var(--charcoal); border-radius: 28px; padding: clamp(24px, 4vw, 44px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .45); }
@@ -234,8 +234,8 @@ blockquote { max-width: 880px; font-weight: 700; font-size: clamp(30px, 4.4vw, 5
 .footer-brand .wm-he { font-size: 24px; color: var(--cream); }
 .footer-brand .wm-en { font-size: 10px; color: var(--gold); }
 .tagline { font-size: 18px; font-weight: 500; color: var(--cream); }
-.footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-size: 16px; }
-.footer-contact a { color: #DCE3D6; }
+.footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 0; font-size: 16px; }
+.footer-contact a { color: #DCE3D6; min-height: 44px; display: inline-flex; align-items: center; }
 .footer-contact a:hover { color: var(--gold); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; border-top: 1px solid rgba(247, 244, 236, .14); font-size: 14px; color: #AEBBA9; }
 @media (max-width: 1179px) { .footer-inner { padding-bottom: 104px; } }
@@ -244,9 +244,13 @@ blockquote { max-width: 880px; font-weight: 700; font-size: clamp(30px, 4.4vw, 5
 .wa-float { position: fixed; left: 24px; bottom: 24px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: var(--whatsapp); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .15); transition: transform .2s, opacity .3s; }
 .wa-float:hover { transform: scale(1.06); color: #fff; }
 .wa-float.is-hidden { opacity: 0; pointer-events: none; }
+/* English: right side, where lines end, lifted clear of Netlify's corner badge */
+[dir="ltr"] .wa-float { left: auto; right: 24px; bottom: 88px; }
+[dir="ltr"] .wa-tip { left: auto; right: calc(100% + 12px); }
 .wa-tip { position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--charcoal); color: var(--cream); font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 10px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .4); pointer-events: none; opacity: 0; transition: opacity .2s; }
 @media (hover: hover) and (min-width: 1024px) { .wa-float:hover .wa-tip, .wa-float:focus-visible .wa-tip { opacity: 1; } }
-@media (max-width: 1023px) { .wa-float { width: 52px; height: 52px; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); } .wa-tip { display: none; } }
+@media (max-width: 1023px) { .wa-float { width: 48px; height: 48px; left: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); } .wa-tip { display: none; } }
+@media (max-width: 1023px) { [dir="ltr"] .wa-float { left: auto; right: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); } }
 .wa-float.pulse { animation: wa-pulse 1.4s ease-out 1.2s 1; }
 @keyframes wa-pulse {
   0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, .55), 0 8px 24px -6px rgba(0, 0, 0, .35); }
@@ -274,8 +278,6 @@ blockquote { max-width: 880px; font-weight: 700; font-size: clamp(30px, 4.4vw, 5
   .lead, .body-lg { font-size: 17px; }
   .eyebrow { letter-spacing: .14em; font-size: 12px; }
   .hero-body { padding-bottom: 40px; }
-  /* Client names on one line, spread edge to edge */
-  /* English names are too long for one line */
   .intro { gap: 36px; }
   .benefits { gap: 24px 20px; }
   .service { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; row-gap: 6px; padding: 20px 20px 22px; }
@@ -289,7 +291,7 @@ blockquote { max-width: 880px; font-weight: 700; font-size: clamp(30px, 4.4vw, 5
   .faq-q { font-size: 17.5px; padding: 20px 0; }
   .faq-a p { padding-inline-end: 0; font-size: 16px; }
   .contact { gap: 32px; }
-  .contact-rows a { font-size: 17px; padding: 6px 0; }
+  .contact-rows a { font-size: 17px; }
   .form-card { border-radius: 22px; }
   .footer-inner { padding-top: 48px; gap: 28px; }
 }
