@@ -377,7 +377,7 @@ export function renderLegalPage(t, lang, siteUrl, kind) {
   const other = `${lang === 'he' ? '/en' : ''}/${kind === 'a11y' ? 'accessibility' : 'privacy'}/`;
   const abs = (p) => (siteUrl ? siteUrl.replace(/\/$/, '') + p : p);
   const contact = (coord) => `<ul class="legal-contact">${coord ? `
-        <li>${esc(t.coordinatorLabel)}: <span lang="en" dir="ltr">Sam Avineta</span></li>` : ''}
+        <li>${esc(t.coordinatorLabel)}: ${esc(t.coordinatorName)}</li>` : ''}
         <li>${esc(t.fPhoneLabel)}: <a href="tel:${PHONE_TEL}" dir="ltr">${PHONE}</a></li>
         <li>${esc(t.fEmailLabel)}: <a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></li>
         <li><a href="${WA}" target="_blank" rel="noopener">${esc(t.waLabel)}</a></li>
