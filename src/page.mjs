@@ -6,6 +6,7 @@ const photos = JSON.parse(readFileSync(new URL('./photos.json', import.meta.url)
 const PHONE = '053-334-5032';
 const PHONE_TEL = '+972533345032';
 const EMAIL = 'ghands.sam@gmail.com';
+const EMAIL_WRAP = EMAIL.replace('@', '@<wbr>'); // break after @ on narrow screens and large text
 const WA = 'https://wa.me/972533345032';
 
 const PROJECTS = [
@@ -297,7 +298,7 @@ ${A11Y_HEAD}
       <div class="contact-rows">
         <a href="tel:${PHONE_TEL}"><span class="ring">${ICON_PHONE}</span><span dir="ltr">${PHONE}</span></a>
         <a href="${WA}" target="_blank" rel="noopener"><span class="ring">${waIcon(18)}</span>${esc(t.waLabel)}</a>
-        <a href="mailto:${EMAIL}"><span class="ring">${ICON_MAIL}</span><span dir="ltr">${EMAIL}</span></a>
+        <a href="mailto:${EMAIL}"><span class="ring">${ICON_MAIL}</span><span dir="ltr">${EMAIL_WRAP}</span></a>
       </div>
     </div>
 
@@ -353,7 +354,7 @@ function renderFooter(t, lang) {
       </div>
       <div class="footer-contact">
         <a href="tel:${PHONE_TEL}"><span dir="ltr">${PHONE}</span></a>
-        <a href="mailto:${EMAIL}"><span dir="ltr">${EMAIL}</span></a>
+        <a href="mailto:${EMAIL}"><span dir="ltr">${EMAIL_WRAP}</span></a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -379,7 +380,7 @@ export function renderLegalPage(t, lang, siteUrl, kind) {
   const contact = (coord) => `<ul class="legal-contact">${coord ? `
         <li>${esc(t.coordinatorLabel)}: ${esc(t.coordinatorName)}</li>` : ''}
         <li>${esc(t.fPhoneLabel)}: <a href="tel:${PHONE_TEL}" dir="ltr">${PHONE}</a></li>
-        <li>${esc(t.fEmailLabel)}: <a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></li>
+        <li>${esc(t.fEmailLabel)}: <a href="mailto:${EMAIL}" dir="ltr">${EMAIL_WRAP}</a></li>
         <li><a href="${WA}" target="_blank" rel="noopener">${esc(t.waLabel)}</a></li>
       </ul>`;
   const block = (b) => `<section>
