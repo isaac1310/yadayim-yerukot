@@ -70,7 +70,6 @@ const ICONS = [
   'M3 17l6-6 4 4 8-8M15 7h6v6',
   'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6ZM8.5 12l2.5 2.5 4.5-5',
 ];
-const SERVICE_VALUES = ['new-wall', 'maintenance', 'office-plants', 'other'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n) => String(n).padStart(2, '0');
@@ -301,57 +300,19 @@ ${siteUrl ? `<meta property="og:url" content="${abs(self)}">\n` : ''}<meta name=
       </div>
     </div>
 
-    <div class="form-card" data-reveal>
-      <form name="quote" method="POST" action="${self}?sent=1#contact" data-netlify="true" netlify-honeypot="bot-field" class="quote-form" novalidate>
-        <input type="hidden" name="form-name" value="quote">
-        <input type="hidden" name="lang" value="${lang}">
-        <p class="hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <label class="field">${esc(t.fName)}<input name="name" required autocomplete="name" data-err="${esc(t.errName)}"></label>
-        <label class="field"><span>${esc(t.fCompany)} <span class="opt">${esc(t.optional)}</span></span><input name="company" autocomplete="organization"></label>
-        <label class="field">${esc(t.fPhone)}<input name="phone" type="tel" required autocomplete="tel" dir="auto" inputmode="tel" pattern="^\\+?[0-9][0-9\\s\\-]{7,14}$" title="${esc(t.phoneHint)}" data-err="${esc(t.errPhone)}"></label>
-        <label class="field"><span>${esc(t.fEmail)} <span class="opt">${esc(t.optional)}</span></span><input name="email" type="email" autocomplete="email" dir="auto" data-err="${esc(t.errEmail)}"></label>
-        <label class="field full">${esc(t.fService)}
-          <select name="service">
-            ${t.serviceOptions.map((label, i) => `<option value="${SERVICE_VALUES[i]}"${SERVICE_VALUES[i] === 'maintenance' ? ' selected' : ''}>${esc(label)}</option>`).join('\n            ')}
-          </select>
-        </label>
-        <label class="field full"><span>${esc(t.fMessage)} <span class="opt">${esc(t.optional)}</span></span><textarea name="message" rows="4"></textarea></label>
-        <p class="full next-step">${esc(t.nextStep)}</p>
-        <p class="full form-error" role="alert" hidden>${esc(t.formError)}</p>
-        <div class="full"><button type="submit" class="btn-primary submit" data-sending="${esc(t.sending)}">${esc(t.fSubmit)}</button></div>
-      </form>
-      <div class="form-success" role="status" hidden>
-        <span class="check"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-        <h3 class="thanks" data-thanks="${esc(t.thanks)}">${esc(t.thanks)}!</h3>
-        <p>${esc(t.sentBody)}</p>
-        <button type="button" class="btn-outline again">${esc(t.sentAgain)}</button>
+    <div class="contact-card" data-reveal>
+      <h3>${esc(t.contactCardTitle)}</h3>
+      <p>${esc(t.contactCardBody)}</p>
+      <div class="contact-card-ctas">
+        <a class="btn-primary" href="${waFloat}" target="_blank" rel="noopener">${waIcon(20)}${esc(t.contactCardWa)}</a>
+        <a class="btn-outline" href="tel:${PHONE_TEL}">${ICON_PHONE}${esc(t.contactCardCall)}</a>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="brand">
-          <svg width="56" height="56" viewBox="200 25 400 400" aria-hidden="true">${LOGO_PATHS(LOGO_DARK)}</svg>
-          <span class="wordmark"><span class="wm-he">ידיים ירוקות</span><span class="wm-en">GREEN HANDS</span></span>
-        </div>
-        <span class="tagline">${esc(t.tagline)}</span>
-      </div>
-      <div class="footer-contact">
-        <a href="tel:${PHONE_TEL}"><span dir="ltr">${PHONE}</span></a>
-        <a href="mailto:${EMAIL}"><span dir="ltr">${EMAIL}</span></a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>${esc(t.footerLine)}</span>
-      <span>${esc(t.copyright)}</span>
-    </div>
-  </div>
-</footer>
+${renderFooter(t, lang)}
 
 <a class="wa-float" href="${waFloat}" target="_blank" rel="noopener" aria-label="${esc(t.waTip)}">
   ${waIcon(28)}
@@ -370,6 +331,97 @@ ${siteUrl ? `<meta property="og:url" content="${abs(self)}">\n` : ''}<meta name=
 
 <script>window.GH = ${JSON.stringify({ photos: lightboxData, pageSize: PAGE_SIZE, rtl })};</script>
 <script src="/main.js" defer></script>
+</body>
+</html>
+`;
+}
+
+// Shared by the home page and the legal pages
+function renderFooter(t, lang) {
+  const base = lang === 'he' ? '' : '/en';
+  return `<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg width="56" height="56" viewBox="200 25 400 400" aria-hidden="true">${LOGO_PATHS(LOGO_DARK)}</svg>
+          <span class="wordmark"><span class="wm-he">ידיים ירוקות</span><span class="wm-en">GREEN HANDS</span></span>
+        </div>
+        <span class="tagline">${esc(t.tagline)}</span>
+      </div>
+      <div class="footer-contact">
+        <a href="tel:${PHONE_TEL}"><span dir="ltr">${PHONE}</span></a>
+        <a href="mailto:${EMAIL}"><span dir="ltr">${EMAIL}</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>${esc(t.footerLine)}</span>
+      <nav class="footer-legal" aria-label="${esc(t.legalNavAria)}">
+        <a href="${base}/accessibility/">${esc(t.legal.a11y.title)}</a>
+        <a href="${base}/privacy/">${esc(t.legal.privacy.title)}</a>
+      </nav>
+      <span>${esc(t.copyright)}</span>
+    </div>
+  </div>
+</footer>`;
+}
+
+// Accessibility statement and privacy policy: plain text pages in the site's style
+export function renderLegalPage(t, lang, siteUrl, kind) {
+  const rtl = lang === 'he';
+  const doc = t.legal[kind];
+  const home = lang === 'he' ? '/' : '/en/';
+  const self = `${lang === 'he' ? '' : '/en'}/${kind === 'a11y' ? 'accessibility' : 'privacy'}/`;
+  const other = `${lang === 'he' ? '/en' : ''}/${kind === 'a11y' ? 'accessibility' : 'privacy'}/`;
+  const abs = (p) => (siteUrl ? siteUrl.replace(/\/$/, '') + p : p);
+  const contact = `<ul class="legal-contact">
+        <li>${esc(t.fPhoneLabel)}: <a href="tel:${PHONE_TEL}" dir="ltr">${PHONE}</a></li>
+        <li>${esc(t.fEmailLabel)}: <a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></li>
+        <li><a href="${WA}" target="_blank" rel="noopener">${esc(t.waLabel)}</a></li>
+      </ul>`;
+  const block = (b) => `<section>
+      <h2>${esc(b.h)}</h2>
+      ${(b.p || []).map((x) => `<p>${esc(x)}</p>`).join('\n      ')}${b.list ? `\n      <ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.contact ? `\n      ${contact}` : ''}
+    </section>`;
+  return `<!doctype html>
+<html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(doc.title)} | ${esc(rtl ? 'ידיים ירוקות' : 'Green Hands')}</title>
+<meta name="description" content="${esc(doc.intro)}">
+<meta name="theme-color" content="#1E4D2B">
+${siteUrl ? `<link rel="canonical" href="${abs(self)}">\n` : ''}<link rel="alternate" hreflang="${rtl ? 'en' : 'he'}" href="${abs(other)}">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">${esc(t.skip)}</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a href="${home}" class="brand" aria-label="${esc(t.legalHomeAria)}">
+      <svg width="46" height="46" viewBox="200 25 400 400" aria-hidden="true">${LOGO_PATHS(LOGO_LIGHT)}</svg>
+      <span class="wordmark"><span class="wm-he">ידיים ירוקות</span><span class="wm-en">GREEN HANDS</span></span>
+    </a>
+    <div class="header-actions">
+      <a class="pill-btn lang" href="${other}" hreflang="${t.langSwitchLang}" lang="${t.langSwitchLang}" aria-label="${esc(t.langAria)}">${esc(t.langSwitch)}</a>
+      <a class="circle-btn" href="tel:${PHONE_TEL}" aria-label="${esc(t.callAria)}">${ICON_PHONE}</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="container legal">
+  <a class="legal-back" href="${home}">${esc(t.legalBack)}</a>
+  <h1>${esc(doc.title)}</h1>
+  <p class="lead">${esc(doc.intro)}</p>
+  ${doc.blocks.map(block).join('\n  ')}
+  <p class="legal-updated">${esc(doc.updated)}</p>
+</main>
+${renderFooter(t, lang)}
 </body>
 </html>
 `;

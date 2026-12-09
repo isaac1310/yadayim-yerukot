@@ -3,7 +3,7 @@
 A static one-page marketing site, in Hebrew at `/` and English at `/en/`, hosted on Netlify.
 
 ## Commands
-- `npm run dev`: build to `dist/` and preview at http://localhost:5173. Form posts are accepted locally and logged to the terminal.
+- `npm run dev`: build to `dist/` and preview at http://localhost:5173.
 - `npm run build`: build `dist/`. This is what Netlify runs, and it needs no dependencies.
 - `npm run images`: regenerate WebP sizes, favicons and the OG image after changing `photos-src/`. Needs `npm install` first. Commit the outputs.
 
@@ -12,8 +12,9 @@ A static one-page marketing site, in Hebrew at `/` and English at `/en/`, hosted
 - Markup: `src/page.mjs` · styles: `src/styles.css` · behaviour: `src/main.js`
 - Design reference: `../design-handoff/`
 
-## Quote form
-Netlify Forms picks up `<form name="quote" data-netlify="true">` at deploy. Submissions appear under the site's **Forms** tab. Set up email notifications to ghands.sam@gmail.com in Site configuration → Notifications → Emails and webhooks → Form submission notifications.
+## Contact and legal pages
+There is no form: visitors reach the business by phone, WhatsApp or email from the contact section.
+The build also writes `/accessibility/` and `/privacy/` (and `/en/...`) from `renderLegalPage` in `src/page.mjs`; the text lives under `legal` in `src/i18n/*.json`. Update the "last updated" line when the text changes.
 
 ## Domain
 Netlify sets `URL` during the build, and that drives canonical, hreflang, OG and the sitemap. After adding a custom domain and making it primary, redeploy.

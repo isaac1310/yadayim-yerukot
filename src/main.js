@@ -120,57 +120,6 @@
     });
   }));
 
-  // Quote form -> Netlify Forms
-  const form = $('.quote-form');
-  const success = $('.form-success');
-  const errorBox = $('.form-error');
-  const submitBtn = $('.submit', form);
-  const submitLabel = submitBtn.textContent;
-  const thanks = $('.thanks', success);
-  // Validation messages in the page's language rather than the browser's
-  const fields = $$('[data-err]', form);
-  const setMessages = () => fields.forEach((el) => { el.setCustomValidity(''); if (!el.checkValidity()) el.setCustomValidity(el.dataset.err); });
-  fields.forEach((el) => el.addEventListener('input', () => { el.classList.remove('invalid'); el.setCustomValidity(''); }));
-  function showSuccess(name) {
-    const first = (name || '').trim().split(/\s+/)[0];
-    thanks.textContent = `${thanks.dataset.thanks}${first ? `, ${first}` : ''}!`;
-    form.hidden = true;
-    success.hidden = false;
-  }
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errorBox.hidden = true;
-    $$('.invalid', form).forEach((el) => el.classList.remove('invalid'));
-    setMessages();
-    if (!form.checkValidity()) {
-      const bad = $$('input, select, textarea', form).filter((el) => !el.checkValidity());
-      bad.forEach((el) => el.classList.add('invalid'));
-      bad[0].focus();
-      bad[0].reportValidity();
-      return;
-    }
-    submitBtn.disabled = true;
-    submitBtn.textContent = submitBtn.dataset.sending;
-    try {
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString(),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      showSuccess(form.elements.name.value);
-      form.reset();
-    } catch {
-      errorBox.hidden = false;
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = submitLabel;
-    }
-  });
-  $('.again', success).addEventListener('click', () => { success.hidden = true; form.hidden = false; form.elements.name.focus(); });
-  // No-JS fallback lands back here with ?sent=1
-  if (new URLSearchParams(location.search).has('sent')) showSuccess('');
-
   // Floating WhatsApp: hidden while the contact section is on screen
   const wa = $('.wa-float');
   const contact = $('#contact');

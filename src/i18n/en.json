@@ -64,8 +64,6 @@
   "projectsTitle": "Our projects",
   "photos": "photos",
   "showMore": "Show more photos",
-  "optional": "(optional)",
-  "nextStep": "After you send the form, we’ll call you to understand what you need and arrange the next step.",
   "filterAria": "Filter projects",
   "enlarge": "Enlarge image",
   "tabs": {
@@ -125,22 +123,6 @@
     ]
   ],
   "contactTitle": "Let's talk about your maintenance",
-  "fName": "Full name",
-  "fCompany": "Company",
-  "fPhone": "Phone",
-  "fEmail": "Email",
-  "fService": "Service type",
-  "fMessage": "Message",
-  "fSubmit": "Request a quote",
-  "serviceOptions": [
-    "New green wall",
-    "Maintenance for an existing wall",
-    "Office plants",
-    "Other"
-  ],
-  "thanks": "Thank you",
-  "sentBody": "We’ve received your request and will call you back soon to understand what you need and arrange the next step.",
-  "sentAgain": "Send another request",
   "tagline": "More green for your business",
   "footerLine": "People · Environment · Business · A greener future",
   "copyright": "© Green Hands",
@@ -149,13 +131,91 @@
   "close": "Close",
   "description": "Green Hands: design, installation and ongoing maintenance of green walls and plants for offices, buildings, restaurants and public spaces.",
   "ogDescription": "Design | Installation | Ongoing maintenance of plants in offices and buildings",
-  "sending": "Sending…",
-  "formError": "Something went wrong. Please try again, or contact us directly at 053-334-5032 or on WhatsApp.",
-  "phoneHint": "Israeli phone number, e.g. 050-1234567",
   "skip": "Skip to content",
   "swipeHint": "swipe for more",
   "projectsCount": "photos",
-  "errName": "Please enter your full name",
-  "errPhone": "Please enter a valid phone number, e.g. 050-1234567",
-  "errEmail": "That email address doesn’t look right"
+  "contactCardTitle": "The fastest way to a quote",
+  "contactCardBody": "Take a photo of the wall or plants and send it to us on WhatsApp, with a few words about what you need. We’ll get back to you soon.",
+  "contactCardWa": "Send a photo on WhatsApp",
+  "contactCardCall": "Call us",
+  "legalNavAria": "Legal",
+  "legalHomeAria": "Green Hands, to the home page",
+  "legalBack": "← Back to the home page",
+  "fPhoneLabel": "Phone",
+  "fEmailLabel": "Email",
+  "legal": {
+    "a11y": {
+      "title": "Accessibility statement",
+      "intro": "Green Hands is committed to serving every customer equally, and works to make this website accessible and easy to use for people with disabilities.",
+      "blocks": [
+        {
+          "h": "Accessibility level",
+          "p": [
+            "The site was designed and built to meet Israeli Standard IS 5568 for web content accessibility, which is based on WCAG 2.0 level AA."
+          ]
+        },
+        {
+          "h": "What we have done",
+          "list": [
+            "The whole site can be used with a keyboard, with a clear outline on the selected element.",
+            "Every page starts with a “Skip to content” link.",
+            "All images have text alternatives.",
+            "Every page declares its language, text direction and a clear heading structure.",
+            "Text is shown in high contrast against its background.",
+            "The site adapts to phones, tablets and computers.",
+            "Animations are turned off when your device asks for reduced motion.",
+            "The photo viewer closes with the Esc key and moves between photos with the arrow keys."
+          ]
+        },
+        {
+          "h": "Known limitations",
+          "p": [
+            "Despite our efforts, some parts of the site may not yet be fully accessible. Gallery photo descriptions are general and name the type of wall or planting. If you run into any difficulty, please let us know and we will fix it."
+          ]
+        },
+        {
+          "h": "Accessibility contact",
+          "p": [
+            "For any accessibility question, request or problem, contact us and we’ll get back to you soon:"
+          ],
+          "contact": true
+        }
+      ],
+      "updated": "This statement was last updated in December 2026."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "We respect your privacy. This page explains what information is collected when you visit the site or contact us, and what we do with it.",
+      "blocks": [
+        {
+          "h": "Information collected on the site",
+          "p": [
+            "The site has no forms, no sign-up and no tracking, advertising or analytics cookies. We do not collect personal information from your visit."
+          ]
+        },
+        {
+          "h": "When you contact us",
+          "p": [
+            "When you contact us by phone, WhatsApp or email, we use the details you give us, such as your name, phone number and what you need, only to reply, give you a quote and provide the service. We do not sell this information or pass it to others, unless required by law."
+          ]
+        },
+        {
+          "h": "Outside services",
+          "list": [
+            "The site is hosted by Netlify, which keeps technical data such as IP address and browser type to run and secure the site.",
+            "The site’s fonts load from Google Fonts, so your browser contacts Google’s servers when the page loads.",
+            "WhatsApp conversations take place on WhatsApp’s service and are subject to its privacy policy."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "You may ask to see the information you gave us, correct it or delete it. For any privacy request, contact us:"
+          ],
+          "contact": true
+        }
+      ],
+      "updated": "This policy was last updated in December 2026."
+    }
+  }
 }

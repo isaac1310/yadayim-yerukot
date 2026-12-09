@@ -2,7 +2,7 @@
 // No dependencies, so Netlify can run it directly. Netlify sets URL to the site's primary address.
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import path from 'node:path';
-import { renderPage } from '../src/page.mjs';
+import { renderPage, renderLegalPage } from '../src/page.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -18,6 +18,11 @@ for (const lang of ['he', 'en']) {
   const t = JSON.parse(await readFile(path.join(root, `src/i18n/${lang}.json`), 'utf8'));
   const out = lang === 'he' ? 'index.html' : 'en/index.html';
   await writeFile(path.join(dist, out), renderPage(t, lang, siteUrl));
+  for (const [kind, dir] of [['a11y', 'accessibility'], ['privacy', 'privacy']]) {
+    const folder = path.join(dist, lang === 'he' ? '' : 'en', dir);
+    await mkdir(folder, { recursive: true });
+    await writeFile(path.join(folder, 'index.html'), renderLegalPage(t, lang, siteUrl, kind));
+  }
 }
 
 const abs = (p) => (siteUrl ? siteUrl.replace(/\/$/, '') + p : p);
@@ -26,6 +31,7 @@ if (siteUrl) {
   await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${['/', '/en/'].map((p) => `  <url><loc>${abs(p)}</loc><xhtml:link rel="alternate" hreflang="he" href="${abs('/')}"/><xhtml:link rel="alternate" hreflang="en" href="${abs('/en/')}"/></url>`).join('\n')}
+${['accessibility', 'privacy'].map((d) => `  <url><loc>${abs(`/${d}/`)}</loc><xhtml:link rel="alternate" hreflang="he" href="${abs(`/${d}/`)}"/><xhtml:link rel="alternate" hreflang="en" href="${abs(`/en/${d}/`)}"/></url>\n  <url><loc>${abs(`/en/${d}/`)}</loc><xhtml:link rel="alternate" hreflang="he" href="${abs(`/${d}/`)}"/><xhtml:link rel="alternate" hreflang="en" href="${abs(`/en/${d}/`)}"/></url>`).join('\n')}
 </urlset>
 `);
 }
