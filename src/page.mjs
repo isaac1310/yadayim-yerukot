@@ -163,6 +163,7 @@ ${siteUrl ? `<meta property="og:url" content="${abs(self)}">\n` : ''}<meta name=
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" type="image/webp" imagesrcset="${srcset('entrance-wall')}" imagesizes="(min-width: 900px) 64vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="/styles.css">
+${A11Y_HEAD}
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
@@ -330,6 +331,7 @@ ${renderFooter(t, lang)}
 </div>
 
 <script>window.GH = ${JSON.stringify({ photos: lightboxData, pageSize: PAGE_SIZE, rtl })};</script>
+${renderA11y(t, lang)}
 <script src="/main.js" defer></script>
 </body>
 </html>
@@ -400,6 +402,7 @@ ${siteUrl ? `<link rel="canonical" href="${abs(self)}">\n` : ''}<link rel="alter
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+${A11Y_HEAD}
 </head>
 <body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
@@ -423,7 +426,45 @@ ${siteUrl ? `<link rel="canonical" href="${abs(self)}">\n` : ''}<link rel="alter
   <p class="legal-updated">${esc(doc.updated)}</p>
 </main>
 ${renderFooter(t, lang)}
+${renderA11y(t, lang)}
 </body>
 </html>
 `;
+}
+
+// Saved accessibility options go on <html> before first paint, so the page never flashes the default look
+const A11Y_HEAD = `<script>try{const s=JSON.parse(localStorage.getItem('gh-a11y'))||{};const c=document.documentElement.classList;['contrast','gray','links','font','motion','cursor'].forEach(k=>s[k]&&c.add('a11y-'+k));s.text&&c.add('a11y-text-'+s.text)}catch(e){}</script>
+<script src="/a11y.js" defer></script>`;
+
+const ICON_A11Y = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 7.5c0-.6.5-1 1.1-.9 2.3.4 4.6.6 6.9.6s4.6-.2 6.9-.6c.6-.1 1.1.3 1.1.9 0 .5-.3.9-.8 1L15 9.3V13l1.9 7.2c.2.6-.2 1.2-.8 1.3-.5.1-1-.2-1.2-.7L12.6 15h-1.2l-2.3 5.8c-.2.5-.7.8-1.2.7-.6-.1-1-.7-.8-1.3L9 13V9.3L4.8 8.5c-.5-.1-.8-.5-.8-1Z"/></svg>';
+
+function renderA11y(t, lang) {
+  const a = t.a11yMenu;
+  const base = lang === 'he' ? '' : '/en';
+  const toggle = (key, label) => `<button type="button" class="a11y-opt" data-a11y="${key}" aria-pressed="false">${esc(label)}</button>`;
+  return `<button type="button" class="a11y-btn" aria-label="${esc(a.open)}" aria-expanded="false" aria-controls="a11y-panel">${ICON_A11Y}</button>
+<div id="a11y-panel" class="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
+  <div class="a11y-head">
+    <h2 id="a11y-title">${esc(a.title)}</h2>
+    <button type="button" class="a11y-close" aria-label="${esc(a.close)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="a11y-text" role="group" aria-label="${esc(a.text)}">
+    <span>${esc(a.text)}</span>
+    <button type="button" dir="ltr" data-text="-1" aria-label="${esc(a.smaller)}">A−</button>
+    <output class="a11y-level" aria-live="polite">100%</output>
+    <button type="button" dir="ltr" data-text="1" aria-label="${esc(a.bigger)}">A+</button>
+  </div>
+  <div class="a11y-grid">
+    ${toggle('contrast', a.contrast)}
+    ${toggle('gray', a.gray)}
+    ${toggle('links', a.links)}
+    ${toggle('font', a.font)}
+    ${toggle('motion', a.motion)}
+    ${toggle('cursor', a.cursor)}
+  </div>
+  <div class="a11y-foot">
+    <button type="button" class="a11y-reset">${esc(a.reset)}</button>
+    <a href="${base}/accessibility/">${esc(t.legal.a11y.title)}</a>
+  </div>
+</div>`;
 }

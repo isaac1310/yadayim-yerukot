@@ -163,6 +163,7 @@
         {
           "h": "What we have done",
           "list": [
+            "Every page has an accessibility menu (the blue button in the corner of the screen) to enlarge text, turn on high contrast or grayscale, highlight links, switch to a readable font, stop animations and enlarge the mouse pointer. Your settings are saved for your next visit.",
             "The whole site can be used with a keyboard, with a clear outline on the selected element.",
             "Every page starts with a “Skip to content” link.",
             "All images have text alternatives.",
@@ -234,5 +235,20 @@
       "updated": "This policy was last updated on 9 December 2026. If we change it, the new version will be posted on this page."
     }
   },
-  "coordinatorLabel": "Accessibility coordinator"
+  "coordinatorLabel": "Accessibility coordinator",
+  "a11yMenu": {
+    "open": "Accessibility menu",
+    "title": "Accessibility",
+    "close": "Close the accessibility menu",
+    "text": "Text size",
+    "smaller": "Smaller text",
+    "bigger": "Larger text",
+    "contrast": "High contrast",
+    "gray": "Grayscale",
+    "links": "Highlight links",
+    "font": "Readable font",
+    "motion": "Stop animations",
+    "cursor": "Large cursor",
+    "reset": "Reset settings"
+  }
 }

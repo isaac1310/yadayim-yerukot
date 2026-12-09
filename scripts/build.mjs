@@ -13,6 +13,7 @@ await mkdir(path.join(dist, 'en'), { recursive: true });
 await cp(path.join(root, 'public'), dist, { recursive: true });
 await cp(path.join(root, 'src/styles.css'), path.join(dist, 'styles.css'));
 await cp(path.join(root, 'src/main.js'), path.join(dist, 'main.js'));
+await cp(path.join(root, 'src/a11y.js'), path.join(dist, 'a11y.js'));
 
 for (const lang of ['he', 'en']) {
   const t = JSON.parse(await readFile(path.join(root, `src/i18n/${lang}.json`), 'utf8'));
