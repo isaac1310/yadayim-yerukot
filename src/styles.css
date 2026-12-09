@@ -25,7 +25,9 @@ a { color: var(--forest); text-decoration: none; }
 a:hover { color: var(--leaf); }
 button, input, select, textarea { font-family: inherit; }
 ::selection { background: var(--gold); color: var(--charcoal); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.band-forest :focus-visible, .site-footer :focus-visible, .lightbox :focus-visible { outline-color: var(--gold); }
+.band-forest .contact-card :focus-visible { outline-color: var(--forest); }
 [hidden] { display: none !important; }
 h1, h2, h3, p, figure, blockquote { margin: 0; }
 section[id] { scroll-margin-top: var(--header-h); }

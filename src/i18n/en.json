@@ -155,6 +155,12 @@
           ]
         },
         {
+          "h": "Accessibility of our service",
+          "p": [
+            "Green Hands provides its services at customers’ sites: the offices and buildings where the walls and plants are installed. The business has no office open to the public. Scheduling, advice and quotes are handled by phone, WhatsApp or email, and you can ask for any adjustment that helps you use the service."
+          ]
+        },
+        {
           "h": "What we have done",
           "list": [
             "The whole site can be used with a keyboard, with a clear outline on the selected element.",
@@ -176,16 +182,17 @@
         {
           "h": "Accessibility contact",
           "p": [
-            "For any accessibility question, request or problem, contact us and we’ll get back to you soon:"
+            "For any accessibility question, request or problem, contact our accessibility coordinator and we’ll get back to you soon:"
           ],
-          "contact": true
+          "contact": true,
+          "coordinator": true
         }
       ],
-      "updated": "This statement was last updated in December 2026."
+      "updated": "This statement was last updated on 9 December 2026."
     },
     "privacy": {
       "title": "Privacy policy",
-      "intro": "We respect your privacy. This page explains what information is collected when you visit the site or contact us, and what we do with it.",
+      "intro": "Green Hands respects your privacy. This page explains what information is collected when you visit the site or contact us, and what we do with it.",
       "blocks": [
         {
           "h": "Information collected on the site",
@@ -196,7 +203,9 @@
         {
           "h": "When you contact us",
           "p": [
-            "When you contact us by phone, WhatsApp or email, we use the details you give us, such as your name, phone number and what you need, only to reply, give you a quote and provide the service. We do not sell this information or pass it to others, unless required by law."
+            "When you contact us by phone, WhatsApp or email, we use the details you give us, such as your name, phone number and what you need, only to reply, give you a quote and provide the service.",
+            "You are not required by law to give us any information. Without basic contact details we can’t get back to you or give you a quote.",
+            "We do not sell this information or pass it to others, unless required by law."
           ]
         },
         {
@@ -204,18 +213,26 @@
           "list": [
             "The site is hosted by Netlify, which keeps technical data such as IP address and browser type to run and secure the site.",
             "The site’s fonts load from Google Fonts, so your browser contacts Google’s servers when the page loads.",
-            "WhatsApp conversations take place on WhatsApp’s service and are subject to its privacy policy."
+            "WhatsApp conversations take place on WhatsApp’s service and are subject to its privacy policy.",
+            "Some of these services store information on servers outside Israel."
+          ]
+        },
+        {
+          "h": "Storage and security",
+          "p": [
+            "Messages are kept on the business phone, in WhatsApp and in the business email inbox, which is run by Google. We keep information only as long as it is needed for the service, for our accounts and for legal duties, and protect it with reasonable measures."
           ]
         },
         {
           "h": "Your rights",
           "p": [
-            "You may ask to see the information you gave us, correct it or delete it. For any privacy request, contact us:"
+            "You may ask to see the information you gave us, correct it or delete it. For any privacy request, contact Green Hands:"
           ],
           "contact": true
         }
       ],
-      "updated": "This policy was last updated in December 2026."
+      "updated": "This policy was last updated on 9 December 2026. If we change it, the new version will be posted on this page."
     }
-  }
+  },
+  "coordinatorLabel": "Accessibility coordinator"
 }

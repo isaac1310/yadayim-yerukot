@@ -374,14 +374,15 @@ export function renderLegalPage(t, lang, siteUrl, kind) {
   const self = `${lang === 'he' ? '' : '/en'}/${kind === 'a11y' ? 'accessibility' : 'privacy'}/`;
   const other = `${lang === 'he' ? '/en' : ''}/${kind === 'a11y' ? 'accessibility' : 'privacy'}/`;
   const abs = (p) => (siteUrl ? siteUrl.replace(/\/$/, '') + p : p);
-  const contact = `<ul class="legal-contact">
+  const contact = (coord) => `<ul class="legal-contact">${coord ? `
+        <li>${esc(t.coordinatorLabel)}: <span lang="en" dir="ltr">Sam Avineta</span></li>` : ''}
         <li>${esc(t.fPhoneLabel)}: <a href="tel:${PHONE_TEL}" dir="ltr">${PHONE}</a></li>
         <li>${esc(t.fEmailLabel)}: <a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></li>
         <li><a href="${WA}" target="_blank" rel="noopener">${esc(t.waLabel)}</a></li>
       </ul>`;
   const block = (b) => `<section>
       <h2>${esc(b.h)}</h2>
-      ${(b.p || []).map((x) => `<p>${esc(x)}</p>`).join('\n      ')}${b.list ? `\n      <ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.contact ? `\n      ${contact}` : ''}
+      ${(b.p || []).map((x) => `<p>${esc(x)}</p>`).join('\n      ')}${b.list ? `\n      <ul>${b.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.contact ? `\n      ${contact(b.coordinator)}` : ''}
     </section>`;
   return `<!doctype html>
 <html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}">
